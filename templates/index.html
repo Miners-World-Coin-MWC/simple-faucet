@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MinersWorldCoin Faucet</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css" />
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="hero">
+
+        <img
+            class="logo"
+            src="/static/img/MWC_120x120.png"
+            alt="MWC"
+        >
+
+        <h1 class="title">
+            MinersWorldCoin Faucet
+        </h1>
+
+        <p class="subtitle">
+            Claim free MWC directly to your wallet.
+            Supports both legacy and SegWit addresses.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <!-- ========================================= -->
+        <!-- CLAIM CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Claim Free MWC
+            </h2>
+
+            <p class="card-text">
+                Enter your MinersWorldCoin wallet address below
+                to receive your faucet payout.
+            </p>
+
+            <input
+                id="fax_number"
+                name="fax_number"
+                type="text"
+                autocomplete="off"
+                tabindex="-1"
+                style="
+                    position:absolute;
+                    left:-9999px;
+                "
+            >
+
+            <input
+                id="address"
+                class="input"
+                type="text"
+                placeholder="Enter MWC address..."
+            >
+
+            <button
+                id="claimBtn"
+                class="button"
+            >
+                Claim Faucet
+            </button>
+
+            <div
+                id="miningContainer"
+                class="hidden"
+            >
+
+                <div
+                    id="miningStatus"
+                    class="mining-status"
+                >
+                    Preparing...
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- CLAIM STATUS CARD -->
+        <!-- ========================================= -->
+
+        <div
+            class="card hidden"
+            id="statusCard"
+        >
+
+            <h2 class="card-title">
+                Claim Status
+            </h2>
+
+            <p class="card-text">
+                Your latest faucet claim result.
+            </p>
+
+            <div id="status" class="status"></div>
+
+            <!-- <div
+                id="cooldownTimer"
+                class="cooldown-timer hidden"
+            >
+            </div> -->
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- FAUCET STATUS CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Faucet Status
+            </h2>
+
+            <div class="stat-box">
+
+                <span class="stat-label">
+                    Service Status
+                </span>
+
+                <span
+                    id="serviceStatusValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span class="stat-label">
+                    Last Updated
+                </span>
+
+                <span
+                    id="lastUpdatedValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- STATS CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Faucet Statistics
+            </h2>
+
+            <div class="stat-box">
+                <span class="stat-label">
+                    Faucet Balance
+                </span>
+
+                <span
+                    id="balanceValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">
+                    Reward
+                </span>
+
+                <span
+                    id="rewardValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">
+                    Cooldown
+                </span>
+
+                <span
+                    id="cooldownValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">
+                    Total Claims
+                </span>
+
+                <span
+                    id="claimsValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">
+                    MWC Distributed
+                </span>
+
+                <span
+                    id="distributedValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-label">
+                    Faucet Uptime
+                </span>
+
+                <span
+                    id="uptimeValue"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+            </div>
+        </div>
+
+        <!-- ========================================= -->
+        <!-- TREASURY CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Faucet Treasury
+            </h2>
+
+            <p class="card-text">
+                Current faucet reserves available for payouts.
+            </p>
+
+            <div class="stat-box">
+
+                <span class="stat-label">
+                    Treasury Balance
+                </span>
+
+                <span
+                    id="treasuryBalance"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span class="stat-label">
+                    Remaining Claims
+                </span>
+
+                <span
+                    id="remainingClaims"
+                    class="stat-value"
+                >
+                    Loading...
+                </span>
+
+            </div>
+            <div class="stat-box">
+
+                <span class="stat-label">
+                    Faucet Address
+                </span>
+
+                <div class="address-container">
+
+                    <span
+                        id="faucetAddress"
+                        class="stat-value address-value"
+                    >
+                        96xV5rafcCa62pssaYfeVPc9cg4buFy9Lb
+                    </span>
+
+                    <button
+                        id="copyAddressBtn"
+                        class="copy-btn"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+            </div>            
+        </div>
+
+        <!-- ========================================= -->
+        <!-- RECENT CLAIMS CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Recent Claims
+            </h2>
+
+            <p class="card-text">
+                Latest faucet payouts from the network.
+            </p>
+
+            <div id="recentClaims">
+
+                <div class="stat-box">
+
+                    <span class="stat-label">
+                        Loading...
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- Network Stats CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Network Statistics
+            </h2>
+
+            <div id="networkStats">
+
+                <div class="stat-box">
+                    <span class="stat-label">
+                        Loading...
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- Top Claimers CARD -->
+        <!-- ========================================= -->
+
+        <div class="card">
+
+            <h2 class="card-title">
+                Top Claimers
+            </h2>
+
+            <div id="topClaimers">
+
+                <div class="stat-box">
+                    <span class="stat-label">
+                        Loading...
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    
+
+    <div class="footer">
+        Built for the MinersWorldCoin ecosystem.
+    </div>
+
+</div>
+
+<script src="/static/js/main.js"></script>
+
+</body>
+</html>
