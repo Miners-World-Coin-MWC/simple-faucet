@@ -1,2 +1,3 @@
 .env
 cooldowns.db
+__pycache__
